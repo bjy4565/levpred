@@ -1,0 +1,27 @@
+# 기초자산 25개 1차안 (계획서 3장). proxy 가 null 이면 레버리지 상품 가격을 역산해 기초자산 수익률로 사용.
+underlyings:
+  - {key: sp500,    name: "S&P 500",               group: us_index, proxy: SPY,  bull: SPXL, bull_lev: 3, bear: SPXS, bear_lev: -3}
+  - {key: ndx100,   name: "Nasdaq-100",            group: us_index, proxy: QQQ,  bull: TQQQ, bull_lev: 3, bear: SQQQ, bear_lev: -3}
+  - {key: r2000,    name: "Russell 2000",          group: us_index, proxy: IWM,  bull: TNA,  bull_lev: 3, bear: TZA,  bear_lev: -3}
+  - {key: semi,     name: "반도체",                group: sector,   proxy: SOXX, bull: SOXL, bull_lev: 3, bear: SOXS, bear_lev: -3}
+  - {key: tech,     name: "미국 대형 기술주",      group: sector,   proxy: XLK,  bull: TECL, bull_lev: 3, bear: TECS, bear_lev: -3, note: "TQQQ와 상관 0.9 초과 시 교체"}
+  - {key: fang,     name: "NYSE FANG+",            group: sector,   proxy: null, bull: FNGU, bull_lev: 3, bear: FNGD, bear_lev: -3, note: "ETN, FNGD 역산, CUSIP 관리"}
+  - {key: fin,      name: "금융",                  group: sector,   proxy: XLF,  bull: FAS,  bull_lev: 3, bear: FAZ,  bear_lev: -3}
+  - {key: biotech,  name: "바이오테크",            group: sector,   proxy: XBI,  bull: LABU, bull_lev: 3, bear: LABD, bear_lev: -3}
+  - {key: health,   name: "헬스케어",              group: sector,   proxy: XLV,  bull: CURE, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: indu,     name: "산업재",                group: sector,   proxy: XLI,  bull: DUSL, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: defense,  name: "항공우주·방산",         group: sector,   proxy: ITA,  bull: DFEN, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: reit,     name: "부동산",                group: sector,   proxy: XLRE, bull: DRN,  bull_lev: 3, bear: DRV,  bear_lev: -3}
+  - {key: discr,    name: "경기소비재",            group: sector,   proxy: XLY,  bull: WANT, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: energy,   name: "에너지",                group: sector,   proxy: XLE,  bull: ERX,  bull_lev: 2, bear: ERY,  bear_lev: -2}
+  - {key: oilgas,   name: "석유·가스 탐사·생산",   group: sector,   proxy: XOP,  bull: GUSH, bull_lev: 2, bear: DRIP, bear_lev: -2}
+  - {key: goldmin,  name: "금광주",                group: sector,   proxy: GDX,  bull: NUGT, bull_lev: 2, bear: DUST, bear_lev: -2}
+  - {key: util,     name: "유틸리티",              group: sector,   proxy: XLU,  bull: UTSL, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: homebld,  name: "주택건설",              group: sector,   proxy: ITB,  bull: NAIL, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: ust7_10,  name: "미국 7~10년 국채",      group: bond,     proxy: IEF,  bull: TYD,  bull_lev: 3, bear: TYO,  bear_lev: -3}
+  - {key: ust20,    name: "미국 20년+ 국채",       group: bond,     proxy: TLT,  bull: TMF,  bull_lev: 3, bear: TMV,  bear_lev: -3}
+  - {key: korea,    name: "한국",                  group: intl,     proxy: EWY,  bull: KORU, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: china,    name: "중국 대형주",           group: intl,     proxy: FXI,  bull: YINN, bull_lev: 3, bear: YANG, bear_lev: -3}
+  - {key: em,       name: "신흥국",                group: intl,     proxy: EEM,  bull: EDC,  bull_lev: 3, bear: EDZ,  bear_lev: -3}
+  - {key: europe,   name: "유럽",                  group: intl,     proxy: VGK,  bull: EURL, bull_lev: 3, bear: null, bear_lev: null}
+  - {key: india,    name: "인도",                  group: intl,     proxy: INDA, bull: INDL, bull_lev: 2, bear: null, bear_lev: null}

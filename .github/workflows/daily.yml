@@ -1,0 +1,70 @@
+name: 일일 갱신 (07:10 KST)
+on:
+  schedule:
+    - cron: '10 22 * * 1-5'   # UTC 22:10 = 한국 07:10 (화~토 아침)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: levpred
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 패키지 설치
+        run: pip install "pandas==3.1.1" "numpy==2.5.5" "scikit-learn==1.9.1" "lightgbm==4.7.0" pyarrow python-dotenv pyyaml exchange_calendars alpaca-py pytest
+      - name: 데이터·모델 캐시 불러오기
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw
+            data/processed
+            models
+          key: levpred-data-${{ github.run_id }}
+          restore-keys: levpred-data-
+      - name: 수집·라벨·변수·재학습
+        run: |
+          python scripts/collect_minute.py
+          python scripts/collect_daily.py
+          python scripts/collect_macro.py
+          python scripts/build_labels.py
+          python scripts/build_features.py
+          python scripts/add_macro.py
+          python scripts/train_live.py
+      - name: 데이터·모델 캐시 저장
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw
+            data/processed
+            models
+          key: levpred-data-${{ github.run_id }}
+      - name: 대조·결과 화면·테스트
+        run: |
+          python scripts/reconcile.py
+          python scripts/reconcile_swing.py
+          python scripts/make_report.py
+          python -m pytest -q tests || true
+      - name: 기록 커밋
+        if: always()
+        run: |
+          git config user.name "levpred-bot"
+          git config user.email "levpred-bot@users.noreply.github.com"
+          git add data/live report.html 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "일일 갱신 $(date +'%Y-%m-%d %H:%M KST')"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

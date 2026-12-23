@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/*
+!data/live/
+mlruns/
+*.log
+logs/
+models/
